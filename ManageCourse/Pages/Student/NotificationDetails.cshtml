@@ -1,0 +1,34 @@
+﻿@page "{id:int?}"
+@using ManageCourse.Models
+
+@model ManageCourse.Pages.Student.NotificationDetailsModel
+@{
+}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">🔔 Thông báo của bạn</h2>
+
+    @if (Model.Notification == null)
+    {
+        <div class="alert alert-info text-center" role="alert">
+            📭 Bạn không có thông báo nào.
+        </div>
+    }
+    else
+    {
+        <div class="list-group">
+            
+                <div class="list-group-item list-group-item-action shadow-sm p-3 mb-3 border rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>@Model.Notification.CreatedAt</div>
+                        <div>@Model.Notification.Sender?.FullName</div>
+                        <div>@Model.Notification.Message</div>
+                    </div>
+                    
+                </div>
+        </div>
+    }
+
+    <div class="text-center mt-4">
+        <a asp-page="/Student/Dashboard" class="btn btn-primary">🔙 Quay lại Dashboard</a>
+    </div>
+</div>

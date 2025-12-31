@@ -1,0 +1,82 @@
+﻿@page
+@model ManageCourse.Pages.Admin.TeacherNoticeModel
+@{
+    ViewData["Title"] = "TeacherNotice";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">📢 Gửi Thông Báo Cho Giáo Viên</h1>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success text-center alert-dismissible fade show" role="alert">
+            @Model.SuccessMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (Model.Teachers.Any())
+    {
+        <form method="post">
+            <div class="mb-3">
+                <label for="message" class="form-label">Nội dung thông báo:</label>
+                <textarea id="message" name="Message" class="form-control" rows="4" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Chọn giáo viên để gửi thông báo:</label>
+                <button type="button" class="btn btn-secondary mb-3" onclick="selectAllTeachers()">Chọn tất cả giáo viên</button>
+                @foreach (var teacher in Model.Teachers)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input teacher-checkbox" type="checkbox" name="selectedTeachers" value="@teacher.UserId" id="teacher_@teacher.UserId">
+                        <label class="form-check-label" for="teacher_@teacher.UserId">
+                            @teacher.FullName (@teacher.Email)
+                        </label>
+                    </div>
+                }
+            </div>
+
+            <button type="submit" class="btn btn-danger">Gửi Thông Báo</button>
+        </form>
+    }
+    else
+    {
+        <p class="text-center text-warning">Không có giáo viên nào.</p>
+    }
+
+    <a href="/Admin/Dashboard" class="btn btn-primary mt-3">Về Trang Chủ</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+    .form-check-label {
+        margin-left: 10px;
+    }
+
+    .container {
+        max-width: 900px;
+    }
+
+    .btn {
+        border-radius: 8px;
+        width: auto;
+    }
+
+    .alert-dismissible .btn-close {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+</style>
+
+<script>
+    function selectAllTeachers() {
+        var checkboxes = document.querySelectorAll('.teacher-checkbox');
+        var allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+        checkboxes.forEach(checkbox => checkbox.checked = !allChecked);
+    }
+</script>
